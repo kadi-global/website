@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { asset } from "@/lib/asset";
 import { PauseIcon, PlayIcon } from "./Icons";
 import s from "./LoopVideo.module.css";
 
@@ -65,13 +66,13 @@ export function LoopVideo({ name, pauseLabel, playLabel, priority, className, co
         loop
         playsInline
         preload={priority ? "auto" : "none"}
-        poster={`/media/${name}-poster.jpg`}
+        poster={asset(`/media/${name}-poster.jpg`)}
         aria-hidden="true"
         tabIndex={-1}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
-        <source src={`/media/${name}.mp4`} type="video/mp4" />
+        <source src={asset(`/media/${name}.mp4`)} type="video/mp4" />
       </video>
       {children}
       <button type="button" className={s.toggle} data-pos={controls} onClick={toggle} aria-pressed={!playing}>

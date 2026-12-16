@@ -102,7 +102,9 @@ export function InquiryForm({ locale, t, categories, countries }: Props) {
         setStatus("success");
         return;
       }
-      setServerError(data.error === "unavailable" ? "unavailable" : "network");
+      // 404/405: no inquiry endpoint behind this host (the static preview), same as "not connected".
+      const missing = res.status === 404 || res.status === 405;
+      setServerError(data.error === "unavailable" || missing ? "unavailable" : "network");
       setStatus("error");
     } catch {
       setServerError("network");

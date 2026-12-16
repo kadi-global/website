@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import { categories, categoryHref } from "@/content/categories";
 import type { Locale } from "@/i18n/config";
@@ -32,7 +33,7 @@ export function GateDirectory({ locale, compact = false, headingLevel = 2 }: { l
             </span>
             {!compact && (
               <span className={s.thumb}>
-                <Image src={`/media/${c.media}.jpg`} alt="" fill sizes="(max-width: 900px) 100vw, 320px" />
+                <Image src={asset(`/media/${c.media}.jpg`)} alt="" fill sizes="(max-width: 900px) 100vw, 320px" />
               </span>
             )}
             <span className={s.end}>

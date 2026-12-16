@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import type { ReactNode } from "react";
 import s from "./PageIntro.module.css";
 
@@ -24,7 +25,7 @@ export function PageIntro({ title, lede, image, children }: Props) {
       </div>
       {image && (
         <div className={s.media}>
-          <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 900px) 100vw, 50vw" />
+          <Image src={asset(image.src)} alt={image.alt} fill priority sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
       )}
     </section>
