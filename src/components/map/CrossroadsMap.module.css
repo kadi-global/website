@@ -72,7 +72,8 @@
   color: var(--on-ink);
   text-align: left;
   cursor: default;
-  transition: background-color 160ms var(--ease-out), padding 200ms var(--ease-out), color 160ms var(--ease-out);
+  /* Text colour switches at once: fading it with the fill passes through grey on mustard. */
+  transition: background-color 160ms var(--ease-out), padding 200ms var(--ease-out);
 }
 
 .city:hover,

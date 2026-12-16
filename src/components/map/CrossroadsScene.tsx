@@ -14,7 +14,7 @@ const LABEL_MUTED = "#b4b1a8";
 const SCALE = 1 / 1000; // km → world units
 /** Below this canvas width the map drops distances and ring labels and names a spread-out subset. */
 const COMPACT_W = 560;
-const COMPACT_CITIES = new Set(["london", "moscow", "cairo", "dubai", "lagos", "nairobi"]);
+const COMPACT_CITIES = new Set(["london", "berlin", "cairo", "dubai", "lagos", "nairobi"]);
 
 type SceneProps = {
   cities: MapCity[];
