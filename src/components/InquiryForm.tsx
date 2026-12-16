@@ -342,7 +342,7 @@ export function InquiryForm({ locale, t, categories, countries }: Props) {
             </div>
 
             {status === "error" && (
-              <div className={s.serverError} role="alert">
+              <div className={serverError === "unavailable" ? s.notice : s.serverError} role="alert">
                 <p>{serverError === "unavailable" ? t.errors.unavailable : t.errors.network}</p>
                 {serverError === "unavailable" && (
                   <div className={s.fallback}>

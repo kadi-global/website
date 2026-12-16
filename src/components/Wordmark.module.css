@@ -1,8 +1,18 @@
 .mark {
-  display: inline-grid;
-  gap: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   color: var(--ink);
   line-height: 1;
+}
+
+.tile {
+  --s: 46px;
+}
+
+.text {
+  display: inline-grid;
+  gap: 3px;
 }
 
 .mark[data-tone="light"] {
@@ -36,6 +46,14 @@
 }
 
 @media (max-width: 420px) {
+  .mark {
+    gap: 11px;
+  }
+
+  .tile {
+    --s: 40px;
+  }
+
   .word {
     font-size: 1.5rem;
   }

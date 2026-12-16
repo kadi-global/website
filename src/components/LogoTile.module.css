@@ -1,0 +1,165 @@
+/* The logo tile: a yellow split-flap tile with real depth, resting at an angle. */
+.rig {
+  --s: 44px;
+  --d: calc(var(--s) * 0.17);
+  display: inline-block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  perspective: calc(var(--s) * 6);
+  filter: drop-shadow(0 calc(var(--s) * 0.14) calc(var(--s) * 0.12) rgb(17 17 17 / 0.26));
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(14deg) rotateY(-22deg);
+  transition: transform 700ms var(--ease-sign);
+}
+
+/* The link around the tile turns it further toward the light. */
+a:hover .tile,
+a:focus-visible .tile {
+  transform: rotateX(18deg) rotateY(-38deg);
+}
+
+/* Depth: the right edge and the underside, in the tile's own shaded yellow. */
+.side,
+.base {
+  position: absolute;
+}
+
+.side {
+  top: 0;
+  left: 100%;
+  width: var(--d);
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg, #c9a100, #8c6f00);
+  border-radius: 0 2px 2px 0;
+}
+
+.base {
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--d);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background: linear-gradient(180deg, #b48f00, #6e5600);
+  border-radius: 0 0 2px 2px;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--s) * 0.09);
+  background: var(--signal);
+}
+
+.half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+}
+
+.half[data-pos="top"] {
+  top: 0;
+  transform-origin: 50% 100%;
+  background: linear-gradient(180deg, #ffd92e, #ffd100);
+}
+
+.half[data-pos="bottom"] {
+  top: 50%;
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, #f7c900, #efc300);
+}
+
+.flap {
+  z-index: 2;
+  visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.glyphs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--s);
+}
+
+.half[data-pos="bottom"] .glyphs {
+  top: calc(var(--s) * -0.5);
+}
+
+.glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  color: var(--ink);
+  fill: var(--ink);
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: calc(var(--s) * 0.86);
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+.half[data-g="K"] [data-glyph="K"],
+.half[data-g="A"] [data-glyph="A"],
+.half[data-g="B"] [data-glyph="B"],
+.half[data-g="C"] [data-glyph="C"],
+.half[data-g="D"] [data-glyph="D"] {
+  opacity: 1;
+}
+
+/* The hinge: a hairline across the middle with a pin at each edge. */
+.seam {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: max(1px, calc(var(--s) * 0.028));
+  transform: translateY(-50%);
+  background: rgb(17 17 17 / 0.5);
+}
+
+.seam::before,
+.seam::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: max(2px, calc(var(--s) * 0.055));
+  height: max(4px, calc(var(--s) * 0.15));
+  transform: translateY(-50%);
+  background: var(--ink);
+}
+
+.seam::before {
+  left: 0;
+  border-radius: 0 1px 1px 0;
+}
+
+.seam::after {
+  right: 0;
+  border-radius: 1px 0 0 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+}

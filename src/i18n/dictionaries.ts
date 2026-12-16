@@ -215,7 +215,7 @@ const en = {
       summary: "Check the highlighted fields.",
       network: "The inquiry could not be sent. Check your connection and try again.",
       unavailable:
-        "Online inquiries are not connected yet, so this one was not sent. Your answers are still in the form. Until then, visit the office:",
+        "Online sending opens soon. Until then, reach us at the office; your answers stay in the form.",
       openMaps: "Open in Maps",
     },
     success: {
@@ -452,7 +452,7 @@ const tr: Dictionary = {
       summary: "İşaretli alanları kontrol edin.",
       network: "Talep gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
       unavailable:
-        "Çevrimiçi talepler henüz bağlı değil, bu talep gönderilmedi. Yanıtlarınız formda duruyor. Bu arada ofisimizi ziyaret edebilirsiniz:",
+        "Çevrimiçi gönderim yakında açılıyor. O zamana kadar bize ofisten ulaşın; yanıtlarınız formda kalır.",
       openMaps: "Haritada aç",
     },
     success: {
