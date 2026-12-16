@@ -1,0 +1,57 @@
+.page {
+  padding-block: clamp(96px, 14vw, 200px);
+}
+
+.inner {
+  display: grid;
+  gap: 40px;
+  justify-items: start;
+}
+
+.sign {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 20px 32px 20px 20px;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sign);
+}
+
+.gate {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  background: var(--signal);
+  color: var(--ink);
+  border-radius: 3px;
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.text {
+  display: grid;
+  gap: 6px;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.alt {
+  color: var(--on-ink-muted);
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}

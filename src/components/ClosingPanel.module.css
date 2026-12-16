@@ -1,0 +1,57 @@
+.closing {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.closing ::selection {
+  background: var(--ink);
+  color: var(--signal);
+}
+
+.closing :focus-visible {
+  outline-color: var(--ink);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: end;
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.copy {
+  display: grid;
+  gap: 20px;
+}
+
+.actions {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.cta {
+  min-height: 60px;
+  padding-inline: 28px;
+  font-size: 1.1rem;
+}
+
+.address {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 600;
+}
+
+.address svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}

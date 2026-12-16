@@ -1,0 +1,211 @@
+/* Shared inner-page layouts */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 6vw, 104px);
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.stack > * {
+  width: 100%;
+}
+
+.stack > :global(.btn) {
+  width: auto;
+}
+
+/* The company record: an engraved directory plaque */
+.plaque {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: 4px;
+  box-shadow: var(--shadow-panel);
+}
+
+.plaque ::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.plaqueTitle {
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid var(--signal);
+  color: var(--signal);
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0;
+}
+
+.plaqueList > div {
+  display: grid;
+  gap: 4px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.plaqueList > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.plaqueList dt {
+  color: var(--on-ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.plaqueList dd {
+  font-weight: 600;
+}
+
+.legal {
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.address {
+  display: grid;
+  font-style: normal;
+}
+
+/* Stone band */
+.band {
+  background: var(--stone);
+  border-block: 1px solid var(--rule);
+}
+
+.bandInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: end;
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+/* Ink section */
+.ink {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.ink ::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.ink :global(.t-lede) {
+  color: var(--on-ink-muted);
+}
+
+/* Definition grid used for facts and documents */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.6fr) minmax(0, 1.4fr);
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts > div:nth-child(odd) {
+  padding-right: clamp(20px, 3vw, 48px);
+}
+
+.facts > div:nth-child(even) {
+  padding-left: clamp(20px, 3vw, 48px);
+  border-left: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.facts dd {
+  color: var(--ink-soft);
+}
+
+.note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.note h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.noteMark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--ink);
+  color: var(--signal);
+  border-radius: 4px;
+}
+
+.boardWrap {
+  margin-top: clamp(-80px, -6vw, -48px);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 960px) {
+  .split,
+  .bandInner {
+    grid-template-columns: 1fr;
+  }
+
+  .plaque {
+    position: static;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .facts > div:nth-child(odd),
+  .facts > div:nth-child(even) {
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .boardWrap {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

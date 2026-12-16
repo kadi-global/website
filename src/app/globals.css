@@ -1,0 +1,362 @@
+/* Kadi Global — "The Hub": warm canopy light, black wayfinding, signal yellow. */
+
+:root {
+  --canopy: #f4f1ec;
+  --stone: #e9e4da;
+  --stone-deep: #dad3c6;
+  --rule: #cfc7b8;
+  --ink: #111111;
+  --ink-soft: #1d1d1b;
+  --ink-line: #34332f;
+  --muted: #5f5e58;
+  --signal: #ffd100;
+  --signal-deep: #e6bc00;
+  --on-ink: #f4f1ec;
+  --on-ink-muted: #b4b1a8;
+  --danger: #b3261e;
+
+  --header-h: 76px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1440px;
+  --radius: 4px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sign: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-sign: 0 24px 48px -18px rgb(17 17 17 / 0.45), 0 6px 14px -6px rgb(17 17 17 / 0.3);
+  --shadow-panel: 0 18px 40px -20px rgb(17 17 17 / 0.5);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-color: var(--ink) var(--stone);
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  background: var(--canopy);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "ss01" on;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--ink);
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-weight: 800;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-signal :focus-visible,
+.on-signal:focus-visible {
+  outline-color: var(--ink);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 100;
+  background: var(--signal);
+  color: var(--ink);
+  padding: 12px 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+html.menu-open body {
+  overflow: hidden;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Type scale */
+.t-display {
+  font-size: clamp(2.6rem, 5.4vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.t-h2 {
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+}
+
+.t-h3 {
+  font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.t-lede {
+  font-size: clamp(1.125rem, 1.35vw, 1.3125rem);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.t-sign {
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Section rhythm: more space above a heading than below it */
+.section {
+  padding-block: clamp(80px, 11vw, 160px) clamp(64px, 8vw, 120px);
+}
+
+.section-head {
+  display: grid;
+  gap: 20px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+  max-width: 880px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.btn svg {
+  transition: transform 220ms var(--ease-out);
+}
+
+.btn:hover svg {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-signal {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.btn-signal:hover {
+  background: var(--signal-deep);
+}
+
+.btn-signal:focus-visible {
+  outline-color: var(--ink);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.btn-ink:hover {
+  background: var(--ink-line);
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* The gate letter: the site's code system */
+.gate {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  background: var(--signal);
+  color: var(--ink);
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 3px;
+}
+
+/* Form controls in the wayfinding language */
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.field label,
+.field .label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.control {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.control::placeholder {
+  color: #6b6a64;
+}
+
+.control:hover {
+  border-color: var(--muted);
+}
+
+.control:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--signal);
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+select.control {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+
+textarea.control {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

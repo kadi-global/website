@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.vercel
+assets-src/out/
+.impeccable/config.local.json
+.env
+
+# Design-process artifacts (mocks, review captures, caches) stay local
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/hook.cache.json
+.vscode/

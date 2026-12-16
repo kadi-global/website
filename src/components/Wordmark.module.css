@@ -1,0 +1,46 @@
+.mark {
+  display: inline-grid;
+  gap: 3px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.mark[data-tone="light"] {
+  color: var(--on-ink);
+}
+
+.word {
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.strong {
+  font-weight: 800;
+}
+
+.light {
+  font-weight: 400;
+}
+
+.descriptor {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.dot {
+  margin-inline: 0.45em;
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .word {
+    font-size: 1.5rem;
+  }
+
+  .descriptor {
+    font-size: 0.7rem;
+  }
+}

@@ -1,0 +1,355 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(520px, 72svh, 780px);
+  overflow: hidden;
+}
+
+.media {
+  position: absolute !important;
+  inset: 0;
+  z-index: -1;
+}
+
+.heroInner {
+  display: flex;
+  align-items: flex-end;
+  padding-block: clamp(40px, 6vw, 72px);
+}
+
+/* The gate sign: a black panel hung at the hall entrance */
+.sign {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+  max-width: 880px;
+  padding: clamp(16px, 1.8vw, 22px);
+  padding-right: clamp(20px, 2.6vw, 36px);
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sign);
+  animation: sign-in 700ms var(--ease-sign) both;
+}
+
+@keyframes sign-in {
+  from {
+    transform: translateY(24px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.gate {
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 9vw, 128px);
+  aspect-ratio: 1;
+  background: var(--signal);
+  color: var(--ink);
+  border-radius: 3px;
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.4rem, 6vw, 5.4rem);
+  line-height: 1;
+}
+
+.signText {
+  display: grid;
+  gap: 10px;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.short {
+  color: var(--on-ink-muted);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  max-width: 48ch;
+}
+
+.signIcon {
+  color: var(--signal);
+}
+
+.body {
+  display: grid;
+  gap: clamp(40px, 5vw, 72px);
+}
+
+.lede {
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  line-height: 1.35;
+  max-width: 34ch;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.block {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.block > ul,
+.block > ol {
+  width: 100%;
+}
+
+.blockTitle {
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  letter-spacing: -0.02em;
+}
+
+.scope {
+  border-top: 2px solid var(--ink);
+}
+
+.scope li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.scope li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--signal-deep);
+}
+
+.inquiry {
+  padding: clamp(24px, 3vw, 36px);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.checklist li {
+  display: flex;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--stone-deep);
+}
+
+.checklist li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.55em;
+  background: var(--signal-deep);
+}
+
+.inquiry :global(.btn) {
+  margin-top: 8px;
+}
+
+.hsSection {
+  padding-block: clamp(72px, 9vw, 128px);
+  background: var(--stone);
+  border-block: 1px solid var(--rule);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-radius: 4px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+
+.table thead th {
+  padding: 14px 20px;
+  background: var(--ink);
+  color: var(--signal);
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table tbody tr + tr {
+  border-top: 1px solid var(--stone-deep);
+}
+
+.table tbody tr:hover {
+  background: #fffbe6;
+}
+
+.table td,
+.table tbody th {
+  padding: 16px 20px;
+  vertical-align: top;
+}
+
+.code {
+  width: 1%;
+  white-space: nowrap;
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.gateNav {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.gateNavInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 128px;
+  padding-block: 24px;
+  text-decoration: none;
+}
+
+.navNext {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.navGate {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  background: var(--signal);
+  color: var(--ink);
+  border-radius: 3px;
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.navText {
+  display: grid;
+  gap: 2px;
+}
+
+.navLabel {
+  color: var(--on-ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.navName {
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.15;
+}
+
+.navArrow {
+  flex: none;
+  color: var(--signal);
+  transition: transform 240ms var(--ease-out);
+}
+
+.navLink:hover .navArrow {
+  transform: translateX(-5px);
+}
+
+.navNext:hover .navArrow {
+  transform: translateX(5px);
+}
+
+.navLink:hover .navName {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+}
+
+.navAll {
+  display: grid;
+  place-items: center;
+  padding-inline: clamp(20px, 3vw, 48px);
+  border-inline: 1px solid var(--ink-line);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navAll:hover {
+  color: var(--signal);
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .sign {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .signIcon {
+    display: none;
+  }
+
+  .gateNavInner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .navAll {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 56px;
+    border-inline: 0;
+    border-top: 1px solid var(--ink-line);
+  }
+
+  .navLink {
+    min-height: 104px;
+  }
+
+  .navLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .navGate {
+    width: 44px;
+    height: 44px;
+    font-size: 1.6rem;
+  }
+
+  .navArrow {
+    display: none;
+  }
+}

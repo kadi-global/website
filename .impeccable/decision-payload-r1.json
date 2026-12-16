@@ -1,0 +1,108 @@
+{
+  "title": "Kadi Global — more serious directions",
+  "question": "A calmer, more institutional hand. Choose one, take the category standard, or re-roll.",
+  "options": [
+    {
+      "id": "grounded-certificate",
+      "kind": "grounded",
+      "label": "Certificate of Origin",
+      "kicker": "INSTITUTIONAL",
+      "lineage": "chamber-of-commerce certificates, guilloche security print and numbered trade-document boxes",
+      "thesis": "Trust is printed: the site carries the gravity of an official trade certificate, with guilloche fields, numbered boxes and a seal.",
+      "palette": [
+        "#F7F8F5",
+        "#2F6B4F",
+        "#0F2A22",
+        "#A3122A",
+        "#9DB5A8"
+      ],
+      "materials": [
+        "guilloche line-work rendered live in WebGL",
+        "numbered field grid",
+        "embossed seal",
+        "photoreal 3D cargo plates"
+      ],
+      "viewport": "A full-width certificate sheet. A slowly turning 3D guilloche rosette sits behind the headline, the inquiry form fills boxes 1 to 4, and the seal marks the action.",
+      "risk": "Can read like a bank or government office if the 3D and photography are timid.",
+      "html": ".impeccable/mocks/decision/grounded-certificate.html"
+    },
+    {
+      "id": "grounded-han",
+      "kind": "grounded",
+      "label": "The Stone Han",
+      "kicker": "HERITAGE",
+      "lineage": "İstanbul's commercial hans: Büyük Valide Han, Kürkçü Han, arcaded courtyards and banded stone-and-brick masonry",
+      "thesis": "Kadi Global as a modern han: trade has run through these courtyards in Fatih for five hundred years.",
+      "palette": [
+        "#1F1D1B",
+        "#CFC6B4",
+        "#8F3E2C",
+        "#5B6168",
+        "#E9E4DA"
+      ],
+      "materials": [
+        "banded ashlar and brick",
+        "arcade rhythm",
+        "3D courtyard walk-through",
+        "low raking light"
+      ],
+      "viewport": "A 3D arcaded courtyard in raking evening light. The camera moves under the arches as you scroll, and each arch opens onto one trade category; the inquiry sits on the courtyard gate.",
+      "risk": "Heritage can tip into a hotel or tourism feel, and the light stone tones sit near the cream default.",
+      "html": ".impeccable/mocks/decision/grounded-han.html"
+    },
+    {
+      "id": "grounded-holding",
+      "kind": "grounded",
+      "label": "Holding Identity",
+      "kicker": "CORPORATE",
+      "lineage": "1970s modernist identity programmes of industrial holdings: strict grids, one deep colour, pictograms, annual-report photography",
+      "thesis": "A trading house presented like a serious industrial group: one deep colour, a rigorous grid, four categories as a pictogram system.",
+      "palette": [
+        "#0A3D2E",
+        "#FFFFFF",
+        "#0B0B0B",
+        "#C9D4CF",
+        "#E3B23C"
+      ],
+      "materials": [
+        "rigorous 12-column grid",
+        "category pictograms",
+        "annual-report 3D renders",
+        "large-numeral index"
+      ],
+      "viewport": "A deep green field holds a very large grotesk headline. Four category pictograms run as an index, a 3D render plate turns on the right column, and the inquiry bar is pinned to the base.",
+      "risk": "Cold and generic if the grid is loose or the photography is stock-like.",
+      "html": ".impeccable/mocks/decision/grounded-holding.html"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": false
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "The trade-company site, executed at the craft level of Maersk, Trafigura and Mitsubishi Corporation.",
+    "palette": [
+      "#0B1F3A",
+      "#FFFFFF",
+      "#1E6FD9",
+      "#F2F4F7"
+    ],
+    "materials": [
+      "full-bleed cinematic port video",
+      "3D globe with routes",
+      "clean service grid"
+    ],
+    "viewport": "A cinematic hero video under a confident headline, two actions, and the services index below.",
+    "risk": "Indistinguishable from every other trading company by design."
+  },
+  "steer": true
+}

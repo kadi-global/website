@@ -1,0 +1,36 @@
+.ink {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.ink ::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.mapHead :global(.t-lede) {
+  color: var(--on-ink-muted);
+}
+
+.mapCta {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.process {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.processHead {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+@media (max-width: 960px) {
+  .process {
+    grid-template-columns: 1fr;
+  }
+}

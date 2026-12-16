@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-16T09:30:44.893Z",
+        "reason": "agent decided: throwaway decision sketch; the tracked text is short uppercase container-marking labels (nav rail, MAX GROSS/TARE plate), not body copy"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/grounded-certificate.html"
+        ],
+        "createdAt": "2026-12-16T09:47:59.629Z",
+        "reason": "agent decided: decision sketch; uppercase is limited to short labels (nav items, company kicker, numbered document box labels), no running copy is uppercase"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick-showroom.html"
+        ],
+        "createdAt": "2026-12-16T09:51:27.817Z",
+        "reason": "agent decided: fixed 1440x900 decision sketch; body overflow:hidden is the frame, and no tooltip, menu or popover exists to be clipped"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/grounded-certificate.html"
+        ],
+        "createdAt": "2026-12-16T09:52:09.345Z",
+        "reason": "agent decided: spent decision sketch from a round the user rejected; headline already reduced to 76px and the file will not ship"
+      }
+    ]
+  }
+}

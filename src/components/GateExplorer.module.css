@@ -1,0 +1,235 @@
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(0, 2fr);
+  gap: clamp(20px, 2.4vw, 32px);
+  align-items: start;
+}
+
+.board {
+  display: grid;
+  padding: 12px;
+  background: var(--ink);
+  border-radius: 4px;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: 52px 32px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 14px;
+  min-height: 80px;
+  padding: 10px 14px 10px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--on-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.tab + .tab {
+  box-shadow: 0 -1px 0 var(--ink-line);
+}
+
+.gate {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--ink-soft);
+  color: var(--signal);
+  border: 2px solid var(--signal);
+  border-radius: 3px;
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  line-height: 1;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.icon {
+  color: var(--on-ink-muted);
+  justify-self: center;
+  transition: color 200ms var(--ease-out);
+}
+
+.tabName {
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.1;
+}
+
+.tabArrow {
+  color: var(--signal);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.tab:hover {
+  background: var(--ink-soft);
+}
+
+.tab:hover .tabArrow {
+  opacity: 0.6;
+  transform: none;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] .gate {
+  background: var(--ink);
+  color: var(--signal);
+  border-color: var(--ink);
+}
+
+.tab[aria-selected="true"] .icon,
+.tab[aria-selected="true"] .tabArrow {
+  color: var(--ink);
+  opacity: 1;
+  transform: none;
+}
+
+.tab:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.tab[aria-selected="true"]:focus-visible {
+  outline-color: var(--canopy);
+  box-shadow: 0 0 0 5px var(--ink);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  animation: panel-open 420ms var(--ease-out);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@keyframes panel-open {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.media {
+  min-height: 460px;
+  height: 100%;
+}
+
+.info {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: clamp(24px, 2.6vw, 40px);
+}
+
+.info h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.infoGate {
+  font-size: 1.4rem;
+}
+
+.short {
+  color: var(--muted);
+}
+
+.scopeBlock {
+  display: grid;
+  gap: 10px;
+}
+
+.scopeTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.scope li {
+  display: flex;
+  gap: 10px;
+  padding-block: 8px;
+  border-top: 1px solid var(--stone-deep);
+  font-weight: 500;
+}
+
+.scope li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.6em;
+  background: var(--signal);
+}
+
+.info :global(.btn) {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+@media (max-width: 1180px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 860px) {
+  .explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .board {
+    position: static;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .tab {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
+    min-height: 0;
+    padding: 12px 6px;
+    text-align: center;
+  }
+
+  .tab + .tab {
+    box-shadow: none;
+  }
+
+  .icon,
+  .tabArrow {
+    display: none;
+  }
+
+  .tabName {
+    font-size: 0.95rem;
+  }
+}

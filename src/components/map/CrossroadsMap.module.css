@@ -1,0 +1,128 @@
+.map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+
+.figure {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 420px;
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 42%, rgb(255 209 0 / 0.05), transparent 70%),
+    #141413;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.map[data-variant="full"] .stage {
+  aspect-ratio: 16 / 10;
+  min-height: 520px;
+}
+
+.stage canvas {
+  display: block;
+}
+
+.caption {
+  color: var(--on-ink-muted);
+  font-size: 0.875rem;
+  max-width: 70ch;
+}
+
+.listBlock {
+  display: grid;
+  gap: 12px;
+}
+
+.listTitle {
+  color: var(--on-ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  border-top: 1px solid var(--ink-line);
+  counter-reset: city;
+}
+
+.list li {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.city {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 10px 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-ink);
+  text-align: left;
+  cursor: default;
+  transition: background-color 160ms var(--ease-out), padding 200ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.city:hover,
+.city[aria-pressed="true"] {
+  padding-left: 10px;
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.city:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.cityName {
+  font-weight: 600;
+}
+
+.cityKm {
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.unit {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 980px) {
+  .map {
+    grid-template-columns: 1fr;
+  }
+
+  .stage,
+  .map[data-variant="full"] .stage {
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+  }
+
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,104 @@
+.board {
+  --tile-w: clamp(24px, 2.3vw, 36px);
+  --tile-h: calc(var(--tile-w) * 1.38);
+  padding: clamp(16px, 2vw, 28px);
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: 6px;
+  box-shadow: var(--shadow-panel);
+}
+
+.head,
+.row {
+  --stage-w: calc(var(--cells, 9) * (var(--tile-w) + 4px) - 4px);
+  display: grid;
+  grid-template-columns: calc(var(--tile-w) * 2 + 4px) var(--stage-w) minmax(0, 1fr);
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: center;
+}
+
+.board[data-detail="false"] .head,
+.board[data-detail="false"] .row {
+  grid-template-columns: calc(var(--tile-w) * 2 + 4px) var(--stage-w);
+}
+
+.head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink-line);
+  color: var(--signal);
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.rows {
+  display: grid;
+}
+
+.row {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.flaps {
+  display: flex;
+  gap: 4px;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  background: linear-gradient(180deg, #262624 0%, #1c1c1a 49.5%, #0b0b0a 50%, #1a1a18 50.5%, #20201e 100%);
+  border-radius: 3px;
+  color: var(--on-ink);
+  font-family: var(--font-sign), var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: calc(var(--tile-w) * 0.86);
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 3px rgb(0 0 0 / 0.5);
+  transform-origin: 50% 50%;
+  white-space: pre;
+}
+
+.tileNo {
+  color: var(--signal);
+}
+
+.detail {
+  color: var(--on-ink-muted);
+  max-width: 60ch;
+}
+
+@media (max-width: 860px) {
+  .head,
+  .row {
+    grid-template-columns: calc(var(--tile-w) * 2 + 4px) var(--stage-w);
+  }
+
+  .headDetail {
+    display: none;
+  }
+
+  .detail {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .board {
+    --tile-w: 22px;
+  }
+
+  .flaps {
+    gap: 3px;
+  }
+}
