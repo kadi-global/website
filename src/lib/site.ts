@@ -2,7 +2,10 @@ import type { Locale } from "@/i18n/config";
 import { locales } from "@/i18n/config";
 
 export function siteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  // On Vercel, fall back to the deployment's own URL so previews get correct absolute links.
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return "http://localhost:3000";
 }
 
 export type PageKey = "" | "company" | "categories" | "process" | "istanbul" | "contact";

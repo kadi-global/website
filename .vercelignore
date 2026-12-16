@@ -1,0 +1,5 @@
+# Design-process material: not part of the site build
+assets-src/
+.impeccable/
+.vscode/
+*.tsbuildinfo
