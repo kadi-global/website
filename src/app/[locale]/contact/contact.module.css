@@ -1,7 +1,9 @@
 .page {
-  padding-block: clamp(56px, 7vw, 104px) clamp(80px, 10vw, 144px);
-  background:
-    linear-gradient(180deg, var(--stone) 0, var(--stone) 340px, var(--canopy) 340px);
+  --pad-top: clamp(56px, 7vw, 104px);
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: var(--pad-top) clamp(80px, 10vw, 144px);
+  background: var(--canopy);
 }
 
 .layout {
@@ -10,15 +12,30 @@
   grid-template-areas:
     "head head"
     "form office";
-  gap: clamp(40px, 5vw, 64px) clamp(32px, 4vw, 56px);
+  gap: 0 clamp(32px, 4vw, 56px);
   align-items: start;
 }
 
+/* The stone band belongs to the heading and ends exactly where the pass and the office begin. */
 .head {
   grid-area: head;
+  position: relative;
   display: grid;
   gap: 20px;
   max-width: 760px;
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--pad-top));
+  bottom: 0;
+  /* Wider than any viewport; the section clips it. */
+  left: -100vw;
+  right: -100vw;
+  background: var(--stone);
 }
 
 .title {
@@ -36,7 +53,7 @@
   grid-area: office;
   display: grid;
   gap: 16px;
-  padding-top: 8px;
+  padding-top: 20px;
   position: sticky;
   top: calc(var(--header-h) + 32px);
 }
@@ -111,5 +128,6 @@
   .office {
     position: static;
     max-width: 520px;
+    margin-top: clamp(40px, 5vw, 64px);
   }
 }
