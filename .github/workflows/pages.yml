@@ -1,6 +1,7 @@
-# Static preview of the site on GitHub Pages: https://kadi-global.github.io/website/
-# The full site (locale proxy, inquiry API) needs a Node host; this copy is for viewing.
-name: Pages preview
+# Builds the static site and publishes it on GitHub Pages at https://kadi-globaltrading.com
+# (DNS for the domain points at GitHub Pages). The Node-only parts, the locale proxy and
+# the inquiry API, are dropped: the root page picks the language in the browser instead.
+name: Pages
 
 on:
   push:
@@ -21,8 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PAGES: "1"
-      PAGES_BASE_PATH: /website
-      NEXT_PUBLIC_SITE_URL: https://kadi-global.github.io/website
+      PAGES_BASE_PATH: ""
+      PAGES_CNAME: kadi-globaltrading.com
+      NEXT_PUBLIC_SITE_URL: https://kadi-globaltrading.com
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

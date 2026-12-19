@@ -4,7 +4,7 @@
 import { copyFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
-const base = process.env.PAGES_BASE_PATH ?? "/website";
+const base = process.env.PAGES_BASE_PATH ?? "/website"; // "" at a custom domain's root
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,6 +36,7 @@ const html = `<!DOCTYPE html>
 `;
 writeFileSync("out/index.html", html);
 writeFileSync("out/.nojekyll", "");
+if (process.env.PAGES_CNAME) writeFileSync("out/CNAME", `${process.env.PAGES_CNAME}\n`);
 console.log("wrote out/index.html");
 
 // The export nests segment prefetch data (`__next.$d$locale/company/__PAGE__.txt`) while

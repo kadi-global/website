@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 /**
- * PAGES=1 builds the static preview for GitHub Pages: a plain export under /website,
+ * PAGES=1 builds the static site for GitHub Pages: a plain export (at the domain root, or
+ * under PAGES_BASE_PATH such as /website when served from <org>.github.io/<repo>),
  * without the locale proxy, the inquiry API or the image optimiser (see
  * .github/workflows/pages.yml). Every other build is the full server site.
  */
@@ -14,6 +15,7 @@ const nextConfig: NextConfig = {
   },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_TRAILING_SLASH: pages ? "1" : "",
   },
   ...(pages
     ? {

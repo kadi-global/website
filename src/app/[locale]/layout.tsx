@@ -42,8 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: dict.meta.homeTitle, template: `%s · ${dict.meta.siteName}` },
     description: dict.meta.homeDescription,
     applicationName: dict.meta.siteName,
-    // The GitHub Pages copy is a temporary preview: keep it out of search results.
-    ...(process.env.PAGES === "1" ? { robots: { index: false, follow: false } } : {}),
+    // NOINDEX=1 keeps a temporary preview build out of search results.
+    ...(process.env.NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: "website",
       siteName: dict.meta.siteName,

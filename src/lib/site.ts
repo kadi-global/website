@@ -15,8 +15,11 @@ export function href(locale: Locale, page: PageKey | string = ""): string {
 }
 
 /** hreflang alternates for a route below the locale segment ("" for home). */
+/** "/" on the static host, whose page URLs end in a slash; empty on the server build. */
+export const slash = process.env.NEXT_PUBLIC_TRAILING_SLASH === "1" ? "/" : "";
+
 export function alternates(locale: Locale, path: string) {
-  const suffix = path ? `/${path}` : "";
+  const suffix = (path ? `/${path}` : "") + slash;
   return {
     canonical: `/${locale}${suffix}`,
     languages: Object.fromEntries([

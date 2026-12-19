@@ -10,7 +10,7 @@ type Props = {
   children?: ReactNode;
 };
 
-/** Inner-page opening: headline and one sentence, with an illustration bleeding to the edge. */
+/** Inner-page opening: headline and one sentence, with an illustration beside it in the same column grid. */
 export function PageIntro({ title, lede, image, children }: Props) {
   return (
     <section className={s.intro} data-has-image={Boolean(image)} aria-labelledby="page-title">
@@ -22,12 +22,12 @@ export function PageIntro({ title, lede, image, children }: Props) {
           <p className="t-lede">{lede}</p>
           {children}
         </div>
+        {image && (
+          <div className={s.media}>
+            <Image src={asset(image.src)} alt={image.alt} fill priority sizes="(max-width: 900px) 100vw, (max-width: 1440px) 54vw, 780px" />
+          </div>
+        )}
       </div>
-      {image && (
-        <div className={s.media}>
-          <Image src={asset(image.src)} alt={image.alt} fill priority sizes="(max-width: 900px) 100vw, 50vw" />
-        </div>
-      )}
     </section>
   );
 }
