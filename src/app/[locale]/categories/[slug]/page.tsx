@@ -26,7 +26,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${d.gate} ${cat.gate}: ${cat.name[locale]}`,
     description: cat.lede[locale],
     alternates: alternates(locale, `categories/${slug}`),
-    openGraph: { images: [{ url: `/media/${cat.media}-poster.jpg`, width: 1600, height: 900 }] },
+    // Link preview: the category photo with the Kadi Global sign and this gate (scripts/build-og.mjs).
+    openGraph: {
+      type: "website",
+      siteName: getDictionary(locale).meta.siteName,
+      locale: locale === "tr" ? "tr_TR" : "en_GB",
+      images: [{ url: `/og/${cat.slug}-${locale}.jpg`, width: 1200, height: 630, alt: `Kadi Global · ${cat.gate} ${cat.name[locale]}` }],
+    },
   };
 }
 

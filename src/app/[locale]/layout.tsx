@@ -48,8 +48,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       type: "website",
       siteName: dict.meta.siteName,
       locale: locale === "tr" ? "tr_TR" : "en_GB",
-      images: [{ url: "/media/hero-hub-poster.jpg", width: 1600, height: 900 }],
+      // Link preview with the logo panel (scripts/build-og.mjs).
+      images: [{ url: `/og/home-${locale}.jpg`, width: 1200, height: 630, alt: dict.meta.siteName }],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 

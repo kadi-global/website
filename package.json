@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "media": "node scripts/build-media.mjs",
-    "land": "node scripts/build-land.mjs"
+    "land": "node scripts/build-land.mjs",
+    "og": "node scripts/build-og.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
@@ -25,6 +26,7 @@
     "@types/three": "0.187.0",
     "@types/topojson-client": "3.1.5",
     "d3-geo": "3.1.2",
+    "playwright-core": "^1.56.1",
     "sharp": "^0.34",
     "topojson-client": "3.1.0",
     "typescript": "5.9.3",
